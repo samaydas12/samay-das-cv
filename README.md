@@ -1,23 +1,21 @@
-# Samay Das — Application CV
+# Samay Das — Living CV
 
-An interactive, single-page resume for Samay Das, styled as a software package's changelog — career history read like release notes, quantified achievements shown as diff-style stat badges.
+An editable, single-page CV application — no backend, no build step, one HTML file.
 
 **Live:** https://samaydas12.github.io/samay-das-cv/
 
-## Why this instead of a PDF
-- One dependency-free HTML file — no build step, loads instantly
-- Links straight to live, working project demos (not just a description)
-- Easy to update: edit `index.html`, commit, push — live in under a minute via GitHub Pages
+## What it does
+- **Edit in place** — click **✎ Edit** and every section (profile, skills, experience, projects, education) becomes editable: add/remove entries, rewrite bullets, add achievement stats. Changes auto-save to your browser (`localStorage`).
+- **📄 Generate One-Page CV** — compiles whatever data is currently in the app into a clean, dense, single-page resume and opens the browser print dialog (choose "Save as PDF" for a downloadable file).
+- **⬇ backup / ⬆ restore** — export your CV data as a `.json` file, or restore from one. Useful for moving your data between browsers/devices, or just keeping a version history.
+- **⬇ site** — downloads a complete, self-contained `index.html` with your current data baked in as the default. Replace the repo's `index.html` with this file (or send it back for a redeploy) to update what visitors see on the live link.
 
-## Structure
-- **Manifest (hero)** — name, role, one-line summary, contact
-- **Dependencies** — technical skills, grouped like a package manifest
-- **Changelog** — work experience, most recent first, versioned v2.0.0 → v4.0.0
-- **Modules** — projects, including the live Bank Loan Management System
-- **Credentials** — certifications and education
+## Why this design
+- **Lightweight**: vanilla HTML/CSS/JS, no framework, no `npm install`, no build step. Opens instantly, editable from any device with a browser.
+- **No backend**: this is a static site, so live edits persist per-browser via `localStorage`. The **⬇ site** button is the bridge between "editing on my phone" and "what's live on the public link."
+- **Design**: styled as a software changelog — career read like release notes (v2.0.0 → v4.0.0), quantified wins shown as diff-style stat badges (▲27% throughput, ▼15% downtime) — because that's genuinely how this CV's owner thinks about his own work.
 
-## Editing
-Everything lives in `index.html` — content in the HTML body, design tokens at the top of the `<style>` block (`:root` custom properties). No `npm install` required.
-
-## Deployment
-Hosted on **GitHub Pages** (Settings → Pages → source: `main` branch, `/root`) — free, no cold starts, no server to keep warm.
+## Updating the live site
+1. Open the live link, click **✎ Edit**, make your changes (they auto-save locally as you go).
+2. When ready to publish, click **⬇ site** to download the updated `index.html`.
+3. Replace this repo's `index.html` with the downloaded file, commit, and push — GitHub Pages redeploys automatically.
