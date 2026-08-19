@@ -574,7 +574,34 @@
   }
 
   /* ---------------- Wire up top bar ---------------- */
-  document.getElementById("editToggle").addEventListener("click", function(){
+  /* ---------------- Edit PIN lock ---------------- */
+  var PIN_HASH = "4a46e7abb931e76278165ff5bdabc961098a3cebbe1262e75a11e2155917ee9f";
+  var unlocked = false;
+
+  async function sha256Hex(text){
+    var enc = new TextEncoder().encode(text);
+    var buf = await crypto.subtle.digest("SHA-256", enc);
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  }
+
+  async function requestUnlock(){
+    if(unlocked) return true;
+    var pin = prompt("Enter PIN to edit this CV:");
+    if(pin === null) return false;
+    var hash = await sha256Hex(pin.trim());
+    if(hash === PIN_HASH){
+      unlocked = true;
+      return true;
+    }
+    alert("Incorrect PIN.");
+    return false;
+  }
+
+  document.getElementById("editToggle").addEventListener("click", async function(){
+    if(!editMode){
+      var ok = await requestUnlock();
+      if(!ok) return;
+    }
     editMode = !editMode;
     renderAll();
   });
